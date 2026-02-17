@@ -7,12 +7,22 @@ import {
   Divider,
 } from "@mui/material";
 import { LoadingButton } from "@mui/lab";
-import { d } from "../../../../utils/dictionary";
+import { d } from "@/utils/dictionary";
+import { useStore } from "@/features/employee/wrapper/hooks/useStore";
 
 const SummaryDialog = () => {
+  // is this over kill?
+  const { summaryDialogOpen, updateSummaryDialogOpen } = useStore();
+
+  const handleClose = () => {
+    // if (!createMutation.isPending) {
+    updateSummaryDialogOpen(false);
+    // }
+  };
+
   return (
     <Dialog
-      open={true}
+      open={summaryDialogOpen}
       component="form"
       onSubmit={() => {}}
       fullWidth
@@ -20,7 +30,7 @@ const SummaryDialog = () => {
       onClose={() => {}}
     >
       <DialogTitle>{d.confirmInformation}</DialogTitle>
-      <DialogContent>
+      <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
         <div>Employee personal info component</div>
         <Divider />
         <div>Employee history</div>

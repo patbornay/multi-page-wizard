@@ -1,12 +1,13 @@
 import { BrowserRouter, Routes, Route, Outlet } from "react-router";
-import { EmployeeWrapper } from "./features/employee/wrapper/page";
+import { EmployeeWrapper } from "@/features/employee/wrapper/page";
+import { DashboardLayout } from "./features/layout/components/DashboardLayout";
 
 const RoutesWrapper = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<div>dashboard layout</div>}>
-          <Route path="/employee" element={<EmployeeWrapper />}>
+        <Route path="/" element={<DashboardLayout />}>
+          <Route path="employee" element={<EmployeeWrapper />}>
             <Route path="history" element={<div>history</div>}></Route>
             <Route path="skills" element={<div>skills</div>}></Route>
             <Route

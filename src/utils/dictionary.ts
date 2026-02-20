@@ -5,6 +5,10 @@ const d = {
   confirmInformation: "Confirm Information",
   close: "Close",
   submit: "Submit",
+  dashboard: "Dashboard",
+  system: "System",
+  light: "Light",
+  dark: "Dark",
 };
 
 export { d };

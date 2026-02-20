@@ -11,7 +11,7 @@ import { d } from "@/utils/dictionary";
 import { useStore } from "@/features/employee/wrapper/hooks/useStore";
 
 const SummaryDialog = () => {
-  // is this over kill?
+  // is this over kill, likely... but maybe its because its open behaviour is else where
   const { summaryDialogOpen, updateSummaryDialogOpen } = useStore();
 
   const handleClose = () => {

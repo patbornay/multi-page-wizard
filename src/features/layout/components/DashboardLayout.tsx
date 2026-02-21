@@ -9,6 +9,7 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
+  Paper,
   Stack,
   Toolbar,
   Typography,
@@ -22,7 +23,15 @@ import { useTheme } from "./ThemeSelectProvider";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
+import { Outlet } from "react-router";
 
+/**
+ * Represents the dashboard layout which contains a tool bar which displays
+ * the sidebar navigation. Along with the dashboard heading and theme toggle.
+ *
+ * The sidebar is a drawer component containing options
+ * @returns
+ */
 const DashboardLayout = () => {
   const muiTheme = muiUseTheme();
   const { theme: themeSelection } = useTheme();
@@ -115,7 +124,31 @@ const DashboardLayout = () => {
         </List>
       </Drawer>
       {/* Main content */}
-      <Box>{themeSelection}</Box>
+      <Box
+        component={"main"}
+        sx={{
+          flexGrow: 1,
+          padding: muiTheme.spacing(3),
+          transition: muiTheme.transitions.create("margin", {
+            easing: muiTheme.transitions.easing.sharp,
+            duration: muiTheme.transitions.duration.leavingScreen,
+          }),
+          marginLeft: `-${DRAWER_WIDTH}px`,
+          ...(drawerOpen && {
+            transition: muiTheme.transitions.create("margin", {
+              easing: muiTheme.transitions.easing.easeOut,
+              duration: muiTheme.transitions.duration.enteringScreen,
+            }),
+            marginLeft: 0,
+          }),
+        }}
+      >
+        <Box sx={{ ...muiTheme.mixins.toolbar }} />
+        <Paper sx={{ padding: 3 }}>
+          {themeSelection}
+          <Outlet />
+        </Paper>
+      </Box>
     </Box>
   );
 };

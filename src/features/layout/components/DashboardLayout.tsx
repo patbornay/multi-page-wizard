@@ -2,8 +2,13 @@ import { useTheme as muiUseTheme } from "@mui/material/styles";
 import { useStore } from "../hooks/useStore";
 import {
   Box,
+  Divider,
   Drawer,
   IconButton,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
   Stack,
   Toolbar,
   Typography,
@@ -14,6 +19,9 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { d } from "@/utils/dictionary";
 import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "./ThemeSelectProvider";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 
 const DashboardLayout = () => {
   const muiTheme = muiUseTheme();
@@ -22,7 +30,8 @@ const DashboardLayout = () => {
   const { drawerOpen, updateDrawerOpen } = useStore();
 
   const handleDrawerOpen = () => {
-    updateDrawerOpen(false);
+    console.log("opening drawer");
+    updateDrawerOpen(true);
   };
 
   const handleDrawerClose = () => {
@@ -45,11 +54,7 @@ const DashboardLayout = () => {
   };
   return (
     <Box sx={{ display: "flex" }}>
-      <MuiAppBar
-        position="fixed"
-        // not sure about all this styles here
-        sx={muiAppBarStyles}
-      >
+      <MuiAppBar position="fixed" sx={muiAppBarStyles}>
         <Toolbar>
           <IconButton
             color="inherit"
@@ -78,7 +83,38 @@ const DashboardLayout = () => {
           </Stack>
         </Toolbar>
       </MuiAppBar>
-      <Drawer></Drawer>
+      {/* Side menu */}
+      <Drawer
+        sx={{
+          width: DRAWER_WIDTH,
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: DRAWER_WIDTH,
+            boxSizing: "border-box",
+          },
+        }}
+        variant="persistent"
+        anchor="left"
+        open={drawerOpen}
+      >
+        <Box>
+          <IconButton onClick={handleDrawerClose}>
+            <ChevronLeftIcon />
+          </IconButton>
+        </Box>
+        <Divider />
+        <List>
+          <ListItem disablePadding>
+            <ListItemButton href="/employee/personal-info">
+              <ListItemIcon>
+                <BadgeOutlinedIcon />
+              </ListItemIcon>
+              <ListItemText primary={d.newEmployee} />
+            </ListItemButton>
+          </ListItem>
+        </List>
+      </Drawer>
+      {/* Main content */}
       <Box>{themeSelection}</Box>
     </Box>
   );

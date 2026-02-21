@@ -9,6 +9,7 @@ const d = {
   system: "System",
   light: "Light",
   dark: "Dark",
+  newEmployee: "New Employee",
 };
 
 export { d };

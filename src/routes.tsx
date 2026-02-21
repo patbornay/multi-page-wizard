@@ -8,6 +8,7 @@ const RoutesWrapper = () => {
       <Routes>
         <Route path="/" element={<DashboardLayout />}>
           <Route path="employee" element={<EmployeeWrapper />}>
+            <Route path="personal-info" element={<div>history</div>}></Route>
             <Route path="history" element={<div>history</div>}></Route>
             <Route path="skills" element={<div>skills</div>}></Route>
             <Route

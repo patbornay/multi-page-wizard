@@ -10,6 +10,7 @@ const d = {
   light: "Light",
   dark: "Dark",
   newEmployee: "New Employee",
+  defaultLoading: "Loading...",
 };
 
 export { d };

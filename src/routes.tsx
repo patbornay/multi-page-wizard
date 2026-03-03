@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Outlet } from "react-router";
-import { EmployeeWrapper } from "@/features/employee/wrapper/page";
+import { EmployeeWrapper } from "@/features/employee/wrapper/Page";
 import { DashboardLayout } from "./features/layout/components/DashboardLayout";
 
 const RoutesWrapper = () => {

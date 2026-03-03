@@ -32,7 +32,7 @@ type ConfigType = {
  *
  * This factory function wraps Zustand's create function to automatically apply:
  * - Immer middleware for immutable state updates
- * - Optional persistence middleware for storing state in browser storage
+ * - Optional persistence middleware for storing state in browser storage (persisted by default)
  *
  * @template T - The type of the store state
  * @param storeCreator - A Zustand state creator function compatible with Immer middleware

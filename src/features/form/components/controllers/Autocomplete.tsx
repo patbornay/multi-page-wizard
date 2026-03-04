@@ -1,14 +1,9 @@
-import { d } from "@/utils/dictionary";
 import {
   Autocomplete as MuiAutocomplete,
   type AutocompleteProps as MuiAutocompleteProps,
-  type AutocompleteValue,
   TextField as MuiTextField,
   type TextFieldProps as MuiTextFieldProps,
 } from "@mui/material";
-import React, { forwardRef, type ReactElement, type Ref } from "react";
-import { Controller, type FieldValues, type Path } from "react-hook-form";
-import { useFormContext } from "@/features/form/hooks/useFormContext";
 
 /**
  * This is a representation of an autocomplete option
@@ -37,28 +32,59 @@ type AutocompleteBaseProps = Omit<
   MuiAutocompleteProps<AutocompleteOption, boolean, false, false>,
   "renderInput" | "onChange" | "options" | "multiple"
 > & {
+  id?: string;
   textFieldProps?: Omit<MuiTextFieldProps, "name" | "error" | "helperText">;
   options: AutocompleteOption[] | undefined;
   error?: string;
-  id?: string;
-  readOnly?: boolean;
   multiple?: boolean;
-  onChange: (newValue: string | number | null) => void;
-  // This is optionally exposed for when the inputs value is being externally controlled
-  value?: AutocompleteOption | null;
 };
 
-const Autocomplete = (props: AutocompleteBaseProps) => {
+type SingleSelectAutocompleteProps = AutocompleteBaseProps & {
+  multiple?: false;
+  // This is optionally exposed for when the inputs value is being externally controlled
+  value?: AutocompleteOption | null;
+  onChange?: (value: string | number | null) => void;
+  onOptionSelect?: (option: AutocompleteOption | null) => void;
+};
+
+type MultipleSelectAutocompleteProps = AutocompleteBaseProps & {
+  multiple: true;
+  value?: AutocompleteOption[];
+  onChange?: (values: (string | number)[]) => void;
+  onOptionSelect?: (options: AutocompleteOption[]) => void;
+};
+
+type AutocompleteProps =
+  | SingleSelectAutocompleteProps
+  | MultipleSelectAutocompleteProps;
+
+const Autocomplete = (props: AutocompleteProps) => {
+  const getValue = () => {
+    if (props.multiple) {
+      const selected = props.value ?? [];
+      return (props.options ?? []).filter((option) =>
+        selected.some((v) => v.value === option.value),
+      );
+    }
+    return (
+      (props.options ?? []).find(
+        (option) => option.value === props.value?.value,
+      ) ?? null
+    );
+  };
+
   const handleChange = (
     _: React.SyntheticEvent,
     newValue: AutocompleteOption | AutocompleteOption[] | null,
   ) => {
     if (props.multiple) {
-      //multi select flag tbd MuiAutocomplete onChange already expects
-      // array version of singular option
+      const selected = (newValue as AutocompleteOption[]) ?? [];
+      props.onChange?.(selected.map((o) => o.value));
+      props.onOptionSelect?.(selected);
     } else {
       const selected = newValue as AutocompleteOption | null;
       props.onChange?.(selected?.value ?? null);
+      props.onOptionSelect?.(selected);
     }
   };
 
@@ -73,6 +99,7 @@ const Autocomplete = (props: AutocompleteBaseProps) => {
           error={!!props.error}
         />
       )}
+      value={getValue()}
       onChange={handleChange}
       multiple={props.multiple}
       readOnly={props.readOnly}
@@ -81,4 +108,4 @@ const Autocomplete = (props: AutocompleteBaseProps) => {
   );
 };
 
-export { type AutocompleteBaseProps, Autocomplete };
+export { type AutocompleteBaseProps, Autocomplete, type AutocompleteOption };

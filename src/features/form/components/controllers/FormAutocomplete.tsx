@@ -1,55 +1,99 @@
-import { d } from "@/utils/dictionary";
 import {
-  Autocomplete as MuiAutocomplete,
-  type AutocompleteProps as MuiAutocompleteProps,
-  type AutocompleteValue,
-  TextField as MuiTextField,
-  type TextFieldProps as MuiTextFieldProps,
-} from "@mui/material";
-import React, { forwardRef, type ReactElement, type Ref } from "react";
-import { Controller, type FieldValues, type Path } from "react-hook-form";
+  Controller,
+  useWatch,
+  Watch,
+  type Control,
+  type FieldValues,
+  type Path,
+} from "react-hook-form";
 import { useFormContext } from "@/features/form/hooks/useFormContext";
-import { Autocomplete, type AutocompleteBaseProps } from "./Autocomplete";
+import {
+  Autocomplete,
+  type AutocompleteBaseProps,
+  type AutocompleteOption,
+} from "./Autocomplete";
 
-type FormAutocompleteProps<T extends FieldValues> = Omit<
+type FormAutocompleteBaseProps<T extends FieldValues> = Omit<
   AutocompleteBaseProps,
-  "onChange"
+  "onChange" | "value"
 > & {
-  // Necessary for linking to RHF form schema
   name: Path<T>;
-  // This is optionally exposed for non RHF use, as typically in RHF the onChange behaviour is handled already
-  onChange?: (newValue: string | number | null) => void;
+  showWatch?: boolean;
 };
 
-// This is meant to be the RHF Wrapper around the MUI Autocomplete
-// Form autocomplete needs a generic type because it uses a form that will shape that type
-const FormAutocomplete = <
-  T extends FieldValues,
-  Multiple extends boolean = false,
->(
+type SingleSelectFormAutocompleteProps<T extends FieldValues> =
+  FormAutocompleteBaseProps<T> & {
+    multiple?: false;
+    onChange?: (value: string | number | null) => void;
+    onOptionSelect?: (option: AutocompleteOption | null) => void;
+  };
+
+type MultipleSelectFormAutocompleteProps<T extends FieldValues> =
+  FormAutocompleteBaseProps<T> & {
+    multiple: true;
+    onChange?: (values: (string | number)[]) => void;
+    onOptionSelect?: (options: AutocompleteOption[]) => void;
+  };
+
+type FormAutocompleteProps<T extends FieldValues> =
+  | SingleSelectFormAutocompleteProps<T>
+  | MultipleSelectFormAutocompleteProps<T>;
+
+const FormAutocomplete = <T extends FieldValues>(
   props: FormAutocompleteProps<T>,
 ) => {
   const { control, readOnly } = useFormContext<T>();
+  const watch = useWatch({ name: props.name });
   return (
-    <>
-      <Controller
-        name={props.name}
-        control={control}
-        render={({ field, fieldState }) => {
-          const selectedOption =
-            props.options?.find((opt) => opt.value === field.value) ?? null;
+    <Controller
+      name={props.name}
+      control={control}
+      render={({ field, fieldState }) => {
+        console.log("field.value", field.value); // ← what is this?
+        if (props.multiple) {
+          const selectedOptions = (props.options ?? []).filter((opt) => {
+            const values: (string | number)[] = field.value ?? [];
+            return values.includes(opt.value);
+          });
           return (
+            <>
+              <Autocomplete
+                multiple
+                options={props.options}
+                value={selectedOptions}
+                onChange={(values) => {
+                  field.onChange(values);
+                  props.onChange?.(values);
+                }}
+                onOptionSelect={props.onOptionSelect}
+                readOnly={readOnly}
+                error={fieldState.error?.message}
+              />
+              {props.showWatch ? watch : <></>}
+            </>
+          );
+        }
+
+        const selectedOption =
+          props.options?.find((opt) => opt.value === field.value) ?? null;
+        return (
+          <>
             <Autocomplete
-              value={selectedOption}
               options={props.options}
-              onChange={field.onChange}
+              value={selectedOption}
+              onChange={(value) => {
+                field.onChange(value);
+                props.onChange?.(value);
+              }}
+              onOptionSelect={props.onOptionSelect}
               readOnly={readOnly}
               error={fieldState.error?.message}
             />
-          );
-        }}
-      />
-    </>
+            {props.showWatch ? watch : <></>}
+          </>
+        );
+      }}
+    />
   );
 };
 

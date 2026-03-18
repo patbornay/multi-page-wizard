@@ -39,7 +39,6 @@ const DashboardLayout = () => {
   const { drawerOpen, updateDrawerOpen } = useStore();
 
   const handleDrawerOpen = () => {
-    console.log("opening drawer");
     updateDrawerOpen(true);
   };
 
@@ -106,7 +105,15 @@ const DashboardLayout = () => {
         anchor="left"
         open={drawerOpen}
       >
-        <Box>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            padding: muiTheme.spacing(0, 1),
+            ...muiTheme.mixins.toolbar,
+            justifyContent: "flex-end",
+          }}
+        >
           <IconButton onClick={handleDrawerClose}>
             <ChevronLeftIcon />
           </IconButton>
@@ -145,7 +152,6 @@ const DashboardLayout = () => {
       >
         <Box sx={{ ...muiTheme.mixins.toolbar }} />
         <Paper sx={{ padding: 3 }}>
-          {themeSelection}
           <Outlet />
         </Paper>
       </Box>

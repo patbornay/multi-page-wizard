@@ -18,7 +18,7 @@ import { useEmployeeReviewStore } from "../../review/hooks/useReviewStore";
 import { employeeReviewSchema } from "../../review/types/schema";
 
 const Stepper = () => {
-  const pathName = useLocation();
+  const location = useLocation();
 
   // Checks for valid form data for each page
   const { formData: employeePersonalInfoFormData } = usePersonalInfoStore();
@@ -78,8 +78,29 @@ const Stepper = () => {
     },
   ];
 
-  const activeStep = steps.findIndex((item) => item.href === pathName);
-  return <MuiStepper></MuiStepper>;
+  const activeStep = steps.findIndex((item) => item.href === location.pathname);
+  return (
+    <MuiStepper nonLinear activeStep={activeStep}>
+      {steps.map((step) => (
+        <Step key={step.href}>
+          <StepButton
+            color="inherit"
+            href={step.href}
+            optional={
+              !step.success &&
+              isEmployeeReviewSubmitted && (
+                <Typography variant="caption" color="error">
+                  {d.invalidFormData}
+                </Typography>
+              )
+            }
+          >
+            {step.label}
+          </StepButton>
+        </Step>
+      ))}
+    </MuiStepper>
+  );
 };
 
 export { Stepper };

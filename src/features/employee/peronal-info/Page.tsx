@@ -1,3 +1,1 @@
-const Page = () => {
-  const stateQuery = useStates();
-};
+const Page = () => {};

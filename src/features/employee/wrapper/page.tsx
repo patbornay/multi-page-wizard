@@ -1,5 +1,6 @@
 import { Outlet } from "react-router";
 import { SummaryDialog } from "./components/SummaryDialog";
+import { Divider, Stepper } from "@mui/material";
 
 interface SomeForm {
   selectedOption: string;
@@ -20,8 +21,8 @@ const Page = () => {
   return (
     <>
       <SummaryDialog />
-      <div>stepper</div>
-      <div>divider</div>
+      <Stepper />
+      <Divider sx={{ marginY: 2 }} />
       <Outlet />
     </>
   );

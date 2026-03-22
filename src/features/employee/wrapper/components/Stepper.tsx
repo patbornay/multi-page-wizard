@@ -12,6 +12,10 @@ import { useEmployeeHistoryStore } from "../../history/hooks/useEmployeeHistoryS
 import { employeeHistorySchema } from "../../history/types/schema";
 import { useEmployeeSkillsStore } from "../../skills/hooks/useEmployeeSkillsStore";
 import { employeeSkillsSchema } from "../../skills/types/schema";
+import { useEmployeeAdditionalInforStore } from "../../additional-info/hooks.ts/useAdditionalInfoStore";
+import { employeeAdditionalInfoSchema } from "../../additional-info/types/schema";
+import { useEmployeeReviewStore } from "../../review/hooks/useReviewStore";
+import { employeeReviewSchema } from "../../review/types/schema";
 
 const Stepper = () => {
   const pathName = useLocation();
@@ -30,6 +34,20 @@ const Stepper = () => {
   const { formData: employeeSkillsFormData } = useEmployeeSkillsStore();
   const { success: employeeSkillsSuccess } = employeeSkillsSchema.safeParse(
     employeeSkillsFormData,
+  );
+
+  const { formData: employeeAdditionalInfo } =
+    useEmployeeAdditionalInforStore();
+  const { success: employeeAdditionalInfoSuccess } =
+    employeeAdditionalInfoSchema.safeParse(employeeAdditionalInfo);
+
+  const {
+    formData: employeeReviewFormData,
+    isSubmitted: isEmployeeReviewSubmitted,
+  } = useEmployeeReviewStore();
+
+  const { success: employeeReviewSuccess } = employeeReviewSchema.safeParse(
+    employeeReviewFormData,
   );
 
   const steps = [

@@ -1,7 +1,7 @@
 import { type UseFormReturn } from "react-hook-form";
 
 /**
- * A type alias that is a generic, accepting a type T that must be a Record object with string keys
+ * Generic type T that must extend a Record object with string keys
  * This generic will have all the properties from UseFormReturn and a readOnly flag
  *
  * Example

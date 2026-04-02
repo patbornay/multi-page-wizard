@@ -1,6 +1,6 @@
 import {
-  personalInfoDefaults,
-  type Schema,
+  employeePersonalInfoDefaults,
+  type EmployeePersonalInfoSchema as Schema,
 } from "@/features/employee/peronal-info/types/schema";
 import { createStore } from "@/utils/createStore";
 
@@ -25,9 +25,9 @@ type Store = State & Actions;
  * udpate all fields at once or update a specific field. It is typed so that all update
  * attemps must match an existing field on the personal info schema.
  */
-const usePersonalInfoStore = createStore<Store>(
+const useEmployeePersonalInfoStore = createStore<Store>(
   (set) => ({
-    formData: personalInfoDefaults,
+    formData: employeePersonalInfoDefaults,
     updateFormData: (data) =>
       set((state) => {
         state.formData = data;
@@ -42,4 +42,4 @@ const usePersonalInfoStore = createStore<Store>(
   },
 );
 
-export { usePersonalInfoStore };
+export { useEmployeePersonalInfoStore };

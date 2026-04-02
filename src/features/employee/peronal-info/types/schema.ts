@@ -34,7 +34,7 @@ const defaultValues: Schema = {
 };
 
 export {
-  schema as personalInfoSchema,
-  type Schema,
-  defaultValues as personalInfoDefaults,
+  schema as employeePersonalInfoSchema,
+  type Schema as EmployeePersonalInfoSchema,
+  defaultValues as employeePersonalInfoDefaults,
 };

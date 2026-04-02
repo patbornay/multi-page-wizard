@@ -6,8 +6,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useLocation } from "react-router";
-import { usePersonalInfoStore } from "../../peronal-info/hooks/usePersonInfoStore";
-import { personalInfoSchema } from "@/features/employee/peronal-info/types/schema";
+import { useEmployeePersonalInfoStore } from "../../peronal-info/hooks/useEmployeePersonInfoStore";
+import { employeePersonalInfoSchema } from "@/features/employee/peronal-info/types/schema";
 import { useEmployeeHistoryStore } from "../../history/hooks/useEmployeeHistoryStore";
 import { employeeHistorySchema } from "../../history/types/schema";
 import { useEmployeeSkillsStore } from "../../skills/hooks/useEmployeeSkillsStore";
@@ -21,10 +21,10 @@ const Stepper = () => {
   const location = useLocation();
 
   // Checks for valid form data for each page
-  const { formData: employeePersonalInfoFormData } = usePersonalInfoStore();
-  const { success: employeePersonaInfoSuccess } = personalInfoSchema.safeParse(
-    employeePersonalInfoFormData,
-  );
+  const { formData: employeePersonalInfoFormData } =
+    useEmployeePersonalInfoStore();
+  const { success: employeePersonaInfoSuccess } =
+    employeePersonalInfoSchema.safeParse(employeePersonalInfoFormData);
 
   const { formData: employeeHistoryFormData } = useEmployeeHistoryStore();
   const { success: employeeHistorySuccess } = employeeHistorySchema.safeParse(
@@ -45,7 +45,6 @@ const Stepper = () => {
     formData: employeeReviewFormData,
     isSubmitted: isEmployeeReviewSubmitted,
   } = useEmployeeReviewStore();
-
   const { success: employeeReviewSuccess } = employeeReviewSchema.safeParse(
     employeeReviewFormData,
   );
@@ -79,6 +78,7 @@ const Stepper = () => {
   ];
 
   const activeStep = steps.findIndex((item) => item.href === location.pathname);
+  console.log("steps", steps);
   return (
     <MuiStepper nonLinear activeStep={activeStep}>
       {steps.map((step) => (

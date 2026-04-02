@@ -1,7 +1,7 @@
 import { Outlet } from "react-router";
 import { SummaryDialog } from "./components/SummaryDialog";
-import { Divider, Stepper } from "@mui/material";
-
+import { Divider } from "@mui/material";
+import { Stepper } from "@/features/employee/wrapper/components/Stepper";
 interface SomeForm {
   selectedOption: string;
   multiSelectedOption: string[];
@@ -18,6 +18,7 @@ const countryOptions = [
  * @returns
  */
 const Page = () => {
+  console.log("routes employee wrapper page");
   return (
     <>
       <SummaryDialog />

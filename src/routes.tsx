@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Outlet } from "react-router";
 import { EmployeeWrapper } from "@/features/employee/wrapper/Page";
 import { DashboardLayout } from "./features/layout/components/DashboardLayout";
+import { EmployeePersonalInfo } from "./features/employee/peronal-info/EmployeePersonalInfoPage";
 
 const RoutesWrapper = () => {
   return (
@@ -8,7 +9,10 @@ const RoutesWrapper = () => {
       <Routes>
         <Route path="/" element={<DashboardLayout />}>
           <Route path="employee" element={<EmployeeWrapper />}>
-            <Route path="personal-info" element={<div>history</div>}></Route>
+            <Route
+              path="personal-info"
+              element={<EmployeePersonalInfo />}
+            ></Route>
             <Route path="history" element={<div>history</div>}></Route>
             <Route path="skills" element={<div>skills</div>}></Route>
             <Route

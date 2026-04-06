@@ -1,6 +1,6 @@
 import { useFormContext } from "@/features/form/hooks/useFormContext";
 import { Controller, type FieldValues, type Path } from "react-hook-form";
-import { Menu, type MenuProps } from "./Menu";
+import { Menu, type MenuProps } from "../base/Menu";
 
 /**
  * Props for FormMenu. Identical to MenuProps but replaces `value` and `onChange`

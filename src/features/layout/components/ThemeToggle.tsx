@@ -5,7 +5,7 @@ import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import React, { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { Typography } from "@mui/material";
-import { FormMenu } from "@/features/form/components/controllers/FormMenu";
+import { FormMenu } from "@/features/form/components/controllers/form/FormMenu";
 import { useTheme, type Theme } from "./ThemeSelectProvider";
 
 /**

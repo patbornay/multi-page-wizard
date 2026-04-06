@@ -6,12 +6,12 @@ import {
   type EmployeePersonalInfoSchema,
   type EmployeePersonalInfoSchema as Schema,
 } from "./types/schema";
-import type { AutocompleteOption } from "@/features/form/components/controllers/Autocomplete";
+import type { AutocompleteOption } from "@/features/form/components/controllers/base/Autocomplete";
 import { calculatePastDate } from "@/utils/calculatePastDate";
 import { d } from "@/utils/dictionary";
 import { Grid } from "@mui/material";
 import { useFormContext } from "@/features/form/hooks/useFormContext";
-import { Form } from "@/features/form/components/controllers/Form";
+import { Form } from "@/features/form/components/controllers/rhf/Form";
 import { useEmployeePersonalInfoStore } from "./hooks/useEmployeePersonInfoStore";
 import { useNavigate } from "react-router";
 import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRounded";
@@ -32,14 +32,16 @@ const EmployeePersonalInfoPage = () => {
 
   return (
     <>
-      <Grid>
+      <Grid size={{ xs: 4 }}>
         {/* <TextField<Schema> name={"firstName"} label={d.firstName} /> */}
       </Grid>
+      <Grid></Grid>
     </>
   );
 };
 
-const Provider = () => {
+type ProviderProps = { readOnly?: boolean };
+const Provider = ({ readOnly }: ProviderProps) => {
   const navigate = useNavigate();
   const { formData, updateFormData } = useEmployeePersonalInfoStore();
 
@@ -58,6 +60,8 @@ const Provider = () => {
       values={formData}
       defaultValues={employeePersonalInfoDefaults}
       onSubmit={handleSubmit}
+      readOnly={readOnly}
+      title={d.personalInfo}
     >
       <EmployeePersonalInfoPage />
     </Form>

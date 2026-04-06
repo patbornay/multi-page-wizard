@@ -17,7 +17,7 @@ import {
   type SubmitHandler,
   type UseFormProps,
 } from "react-hook-form";
-import type { FormContext } from "../../types/formContext";
+import type { FormContext } from "../../../types/formContext";
 import { useConfirmContext } from "@/features/confirm/hooks/useConfirmContext";
 import type { ReactNode } from "react";
 import type { ZodType } from "zod";

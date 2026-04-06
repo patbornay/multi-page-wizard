@@ -11,7 +11,7 @@ import {
   Autocomplete,
   type AutocompleteBaseProps,
   type AutocompleteOption,
-} from "./Autocomplete";
+} from "./base/Autocomplete";
 
 type FormAutocompleteBaseProps<T extends FieldValues> = Omit<
   AutocompleteBaseProps,

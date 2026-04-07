@@ -22,6 +22,7 @@ import { useConfirmContext } from "@/features/confirm/hooks/useConfirmContext";
 import type { ReactNode } from "react";
 import type { ZodType } from "zod";
 import { d } from "@/utils/dictionary";
+import { FormErrorSummary } from "./FormErrorSummary";
 
 type FormProps<T extends FieldValues> = {
   children: ReactNode;
@@ -99,7 +100,9 @@ const Form = <T extends FieldValues>(props: FormProps<T>) => {
           </Grid>
         )}
 
-        <Grid size={{ xs: 12 }}>form error summary</Grid>
+        <Grid size={{ xs: 12 }}>
+          <FormErrorSummary />
+        </Grid>
 
         {props.children}
 

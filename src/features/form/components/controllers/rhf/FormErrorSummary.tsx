@@ -56,7 +56,6 @@ const FormErrorSummary = () => {
   const groupedErrors = formattedErrors.reduce(
     (acc: Record<string, ErrorMessage[]>, error) => {
       if (error.category) {
-        //
         if (!acc[error.category]) {
           acc[error.category] = [];
         }
@@ -85,19 +84,21 @@ const FormErrorSummary = () => {
     >
       <AlertTitle>{d.errorValidationTitle}</AlertTitle>
       <List dense>
-        {groupedErrors["general"]?.map(({ label, message, field }, index) => (
-          <ListItem
-            key={`general-${index}`}
-            sx={{
-              px: 0,
-              cursor: "pointer",
-              "&:hover": { textDecoration: "underline" },
-            }}
-            onClick={() => handleErrorClick(field)}
-          >
-            • {getDisplayLabel(label, field)}: {message}
-          </ListItem>
-        ))}
+        {groupedErrors["general"]?.map(({ label, message, field }, index) => {
+          return (
+            <ListItem
+              key={`general-${index}`}
+              sx={{
+                px: 0,
+                cursor: "pointer",
+                "&:hover": { textDecoration: "underline" },
+              }}
+              onClick={() => handleErrorClick(field)}
+            >
+              • {getDisplayLabel(label, field)}: {message}
+            </ListItem>
+          );
+        })}
 
         {Object.entries(groupedErrors).map(([category, errors]) => {
           if (category === "general") return null;

@@ -116,5 +116,21 @@ export const formatErrors = <T extends Record<string, unknown>>(
     });
   };
 
-  return formattedErrors;
+  try {
+    processErrors(errors);
+  } catch (error) {
+    console.error("Error processing form errors:", error);
+  }
+
+  return formattedErrors.sort((a, b) => {
+    if (a.category && b.category) {
+      if (a.category !== b.category) {
+        return a.category.localeCompare(b.category);
+      }
+      return (a.index || 0) - (b.index || 0);
+    }
+    if (a.category) return 1;
+    if (b.category) return -1;
+    return 0;
+  });
 };

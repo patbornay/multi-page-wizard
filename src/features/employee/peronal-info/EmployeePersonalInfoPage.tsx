@@ -3,8 +3,7 @@ import { useCities, useStates } from "./hooks/useQueries";
 import {
   employeePersonalInfoDefaults,
   employeePersonalInfoSchema,
-  type EmployeePersonalInfoSchema,
-  type EmployeePersonalInfoSchema as Schema,
+  type EmployeePersonalInfoSchema as EPISchema,
 } from "./types/schema";
 import type { AutocompleteOption } from "@/features/form/components/controllers/base/Autocomplete";
 import { calculatePastDate } from "@/utils/calculatePastDate";
@@ -15,12 +14,13 @@ import { Form } from "@/features/form/components/controllers/rhf/Form";
 import { useEmployeePersonalInfoStore } from "./hooks/useEmployeePersonInfoStore";
 import { useNavigate } from "react-router";
 import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRounded";
+import { FormTextField } from "@/features/form/components/controllers/rhf/FormTextField";
 
 const EmployeePersonalInfoPage = () => {
   const statesQuery = useStates();
   const citiesQuery = useCities();
 
-  const { control, setValue } = useFormContext<Schema>();
+  const { control, setValue } = useFormContext<EPISchema>();
   const state = useWatch({ control, name: "state" });
 
   // could be generalised
@@ -33,19 +33,23 @@ const EmployeePersonalInfoPage = () => {
   return (
     <>
       <Grid size={{ xs: 4 }}>
-        {/* <TextField<Schema> name={"firstName"} label={d.firstName} /> */}
+        <FormTextField<EPISchema>
+          name={"firstName"}
+          label={d.firstName}
+          autoComplete="off"
+        />
       </Grid>
       <Grid></Grid>
     </>
   );
 };
 
-type ProviderProps = { readOnly?: boolean };
-const Provider = ({ readOnly }: ProviderProps) => {
+type EPIProviderProps = { readOnly?: boolean };
+const EPIProvider = ({ readOnly }: EPIProviderProps) => {
   const navigate = useNavigate();
   const { formData, updateFormData } = useEmployeePersonalInfoStore();
 
-  const handleSubmit: SubmitHandler<EmployeePersonalInfoSchema> = (data) => {
+  const handleSubmit: SubmitHandler<EPISchema> = (data) => {
     updateFormData(data);
     navigate("/employee/history");
   };
@@ -68,4 +72,4 @@ const Provider = ({ readOnly }: ProviderProps) => {
   );
 };
 
-export { Provider as EmployeePersonalInfo };
+export { EPIProvider as EmployeePersonalInfo };

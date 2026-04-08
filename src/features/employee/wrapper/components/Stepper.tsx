@@ -78,7 +78,6 @@ const Stepper = () => {
   ];
 
   const activeStep = steps.findIndex((item) => item.href === location.pathname);
-  console.log("steps", steps);
   return (
     <MuiStepper nonLinear activeStep={activeStep}>
       {steps.map((step) => (

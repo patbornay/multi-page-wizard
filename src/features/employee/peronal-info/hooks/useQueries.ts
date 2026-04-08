@@ -1,5 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { getCities, getStates } from "../utils/api";
+import { useFormContext } from "@/features/form/hooks/useFormContext";
+import { useWatch } from "react-hook-form";
+import type { EmployeePersonalInfoSchema } from "../types/schema";
 
 const useStates = () => {
   return useQuery({
@@ -9,9 +12,12 @@ const useStates = () => {
 };
 
 const useCities = () => {
+  const { control } = useFormContext<EmployeePersonalInfoSchema>();
+  const state = useWatch({ control, name: "state" });
+
   return useQuery({
-    queryKey: ["states"],
-    queryFn: getStates,
+    queryKey: ["cities", { state }],
+    queryFn: () => getCities(state),
   });
 };
 

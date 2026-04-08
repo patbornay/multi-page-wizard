@@ -5,7 +5,7 @@ import {
   employeePersonalInfoSchema,
   type EmployeePersonalInfoSchema as EPISchema,
 } from "./types/schema";
-import type { AutocompleteOption } from "@/features/form/components/controllers/base/Autocomplete";
+import { type AutocompleteOption } from "@/features/form/components/controllers/base/Autocomplete";
 import { calculatePastDate } from "@/utils/calculatePastDate";
 import { d } from "@/utils/dictionary";
 import { Grid } from "@mui/material";
@@ -15,6 +15,7 @@ import { useEmployeePersonalInfoStore } from "./hooks/useEmployeePersonInfoStore
 import { useNavigate } from "react-router";
 import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRounded";
 import { FormTextField } from "@/features/form/components/controllers/rhf/FormTextField";
+import { FormAutocomplete } from "@/features/form/components/controllers/rhf/FormAutocomplete";
 
 const EmployeePersonalInfoPage = () => {
   const statesQuery = useStates();
@@ -33,13 +34,45 @@ const EmployeePersonalInfoPage = () => {
   return (
     <>
       <Grid size={{ xs: 4 }}>
-        <FormTextField<EPISchema>
-          name={"firstName"}
-          label={d.firstName}
-          autoComplete="off"
+        <FormTextField<EPISchema> name={"firstName"} label={d.firstName} />
+      </Grid>
+      <Grid size={{ xs: 4 }}>
+        <FormTextField<EPISchema> name={"lastName"} label={d.lastName} />
+      </Grid>
+      <Grid size={{ xs: 4 }}>date of birth date picker</Grid>
+      <Grid size={{ xs: 4 }}>
+        <FormTextField<EPISchema> name={"email"} label={d.email} />
+      </Grid>
+      <Grid size={{ xs: 4 }}>
+        <FormTextField<EPISchema> name={"phoneNumber"} label={d.phoneNumber} />
+      </Grid>
+      <Grid size={{ xs: 6 }}>
+        <FormAutocomplete<EPISchema>
+          name="state"
+          options={statesQuery.data}
+          loading={statesQuery.isLoading}
+          textFieldProps={{ label: d.state }}
         />
       </Grid>
-      <Grid></Grid>
+      <Grid size={{ xs: 6 }}>
+        {!!state && (
+          <FormAutocomplete<EPISchema>
+            name="city"
+            options={citiesQuery.data}
+            loading={citiesQuery.isLoading}
+            textFieldProps={{ label: d.city }}
+          />
+        )}
+      </Grid>
+      <Grid size={{ xs: 12 }}>
+        {/* replace this with a more sophisticated street address seach autocomplete */}
+        <FormTextField<EPISchema>
+          name="streetAddress"
+          label={d.streetAddress}
+          multiline
+          maxRows={4}
+        />
+      </Grid>
     </>
   );
 };

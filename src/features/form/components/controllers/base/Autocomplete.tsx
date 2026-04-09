@@ -4,6 +4,7 @@ import {
   TextField as MuiTextField,
   type TextFieldProps as MuiTextFieldProps,
 } from "@mui/material";
+import { forwardRef, type Ref } from "react";
 
 /**
  * This is a representation of an autocomplete option
@@ -58,54 +59,58 @@ type AutocompleteProps =
   | SingleSelectAutocompleteProps
   | MultipleSelectAutocompleteProps;
 
-const Autocomplete = (props: AutocompleteProps) => {
-  const getValue = () => {
-    if (props.multiple) {
-      const selected = props.value ?? [];
-      return (props.options ?? []).filter((option) =>
-        selected.some((v) => v.value === option.value),
+const Autocomplete = forwardRef(
+  (props: AutocompleteProps, ref: Ref<HTMLInputElement>) => {
+    const getValue = () => {
+      if (props.multiple) {
+        const selected = props.value ?? [];
+        return (props.options ?? []).filter((option) =>
+          selected.some((v) => v.value === option.value),
+        );
+      }
+      return (
+        (props.options ?? []).find(
+          (option) => option.value === props.value?.value,
+        ) ?? null
       );
-    }
+    };
+
+    const handleChange = (
+      _: React.SyntheticEvent,
+      newValue: AutocompleteOption | AutocompleteOption[] | null,
+    ) => {
+      if (props.multiple) {
+        const selected = (newValue as AutocompleteOption[]) ?? [];
+        props.onChange?.(selected.map((o) => o.value));
+        props.onOptionSelect?.(selected);
+      } else {
+        const selected = newValue as AutocompleteOption | null;
+        props.onChange?.(selected?.value ?? null);
+        props.onOptionSelect?.(selected);
+      }
+    };
+
     return (
-      (props.options ?? []).find(
-        (option) => option.value === props.value?.value,
-      ) ?? null
+      <MuiAutocomplete<AutocompleteOption, boolean, false, false>
+        {...props} //uses loading, disabled, readOnly, multiple etc
+        renderInput={(params) => (
+          <MuiTextField
+            {...params}
+            {...props.textFieldProps}
+            label={props.textFieldProps?.label}
+            inputRef={ref}
+            error={!!props.error}
+            helperText={props.error}
+          />
+        )}
+        value={getValue()}
+        onChange={handleChange}
+        multiple={props.multiple}
+        readOnly={props.readOnly}
+        options={props.options ?? []}
+      />
     );
-  };
-
-  const handleChange = (
-    _: React.SyntheticEvent,
-    newValue: AutocompleteOption | AutocompleteOption[] | null,
-  ) => {
-    if (props.multiple) {
-      const selected = (newValue as AutocompleteOption[]) ?? [];
-      props.onChange?.(selected.map((o) => o.value));
-      props.onOptionSelect?.(selected);
-    } else {
-      const selected = newValue as AutocompleteOption | null;
-      props.onChange?.(selected?.value ?? null);
-      props.onOptionSelect?.(selected);
-    }
-  };
-
-  return (
-    <MuiAutocomplete<AutocompleteOption, boolean, false, false>
-      {...props} //uses loading, disabled, readOnly, multiple etc
-      renderInput={(params) => (
-        <MuiTextField
-          {...props.textFieldProps}
-          {...params}
-          //inputRef={ref}
-          error={!!props.error}
-        />
-      )}
-      value={getValue()}
-      onChange={handleChange}
-      multiple={props.multiple}
-      readOnly={props.readOnly}
-      options={props.options ?? []}
-    />
-  );
-};
+  },
+);
 
 export { type AutocompleteBaseProps, Autocomplete, type AutocompleteOption };

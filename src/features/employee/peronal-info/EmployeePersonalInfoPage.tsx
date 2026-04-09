@@ -16,6 +16,7 @@ import { useNavigate } from "react-router";
 import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRounded";
 import { FormTextField } from "@/features/form/components/controllers/rhf/FormTextField";
 import { FormAutocomplete } from "@/features/form/components/controllers/rhf/FormAutocomplete";
+import { FormDatePicker } from "@/features/form/components/controllers/rhf/FormDatePicker";
 
 const EmployeePersonalInfoPage = () => {
   const statesQuery = useStates();
@@ -39,7 +40,14 @@ const EmployeePersonalInfoPage = () => {
       <Grid size={{ xs: 4 }}>
         <FormTextField<EPISchema> name={"lastName"} label={d.lastName} />
       </Grid>
-      <Grid size={{ xs: 4 }}>date of birth date picker</Grid>
+      <Grid size={{ xs: 4 }}>
+        <FormDatePicker<EPISchema>
+          name="dateOfBirth"
+          label={d.dateOfBirth}
+          maxDate={calculatePastDate(18)}
+          minDate={calculatePastDate(100)}
+        />
+      </Grid>
       <Grid size={{ xs: 4 }}>
         <FormTextField<EPISchema> name={"email"} label={d.email} />
       </Grid>
@@ -52,6 +60,7 @@ const EmployeePersonalInfoPage = () => {
           options={statesQuery.data}
           loading={statesQuery.isLoading}
           textFieldProps={{ label: d.state }}
+          onOptionSelect={handleOptionSelect}
         />
       </Grid>
       <Grid size={{ xs: 6 }}>

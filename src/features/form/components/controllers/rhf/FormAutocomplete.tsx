@@ -12,6 +12,7 @@ import {
   type AutocompleteBaseProps,
   type AutocompleteOption,
 } from "@/features/form/components/controllers/base/Autocomplete";
+import { forwardRef, type ReactElement, type Ref } from "react";
 
 type FormAutocompleteBaseProps<T extends FieldValues> = Omit<
   AutocompleteBaseProps,
@@ -39,62 +40,74 @@ type FormAutocompleteProps<T extends FieldValues> =
   | SingleSelectFormAutocompleteProps<T>
   | MultipleSelectFormAutocompleteProps<T>;
 
-const FormAutocomplete = <T extends FieldValues>(
-  props: FormAutocompleteProps<T>,
-) => {
-  const { control, readOnly } = useFormContext<T>();
-  const watch = useWatch({ name: props.name });
-  return (
-    <Controller
-      name={props.name}
-      control={control}
-      render={({ field, fieldState }) => {
-        console.log("field.value", field.value); // ← what is this?
-        if (props.multiple) {
-          const selectedOptions = (props.options ?? []).filter((opt) => {
-            const values: (string | number)[] = field.value ?? [];
-            return values.includes(opt.value);
-          });
+const FormAutocomplete = forwardRef(
+  <T extends FieldValues>(
+    props: FormAutocompleteProps<T>,
+    ref: Ref<HTMLInputElement>,
+  ) => {
+    const { control, readOnly } = useFormContext<T>();
+    const watch = useWatch({ name: props.name });
+    return (
+      <Controller
+        name={props.name}
+        control={control}
+        render={({ field, fieldState }) => {
+          // MULTI SELECT
+          if (props.multiple) {
+            const selectedOptions = (props.options ?? []).filter((opt) => {
+              const values: (string | number)[] = field.value ?? [];
+              return values.includes(opt.value);
+            });
+            return (
+              <>
+                <Autocomplete
+                  multiple
+                  options={props.options}
+                  value={selectedOptions}
+                  onChange={(values) => {
+                    field.onChange(values);
+                    props.onChange?.(values);
+                  }}
+                  onOptionSelect={props.onOptionSelect}
+                  readOnly={readOnly}
+                  error={fieldState.error?.message}
+                  textFieldProps={{
+                    label: props.textFieldProps?.label,
+                  }}
+                />
+                {props.showWatch ? watch : <></>}
+              </>
+            );
+          }
+
+          // SINGLE SELECT
+          const selectedOption =
+            props.options?.find((opt) => opt.value === field.value) ?? null;
           return (
             <>
               <Autocomplete
-                multiple
                 options={props.options}
-                value={selectedOptions}
-                onChange={(values) => {
-                  field.onChange(values);
-                  props.onChange?.(values);
+                value={selectedOption}
+                onChange={(value) => {
+                  field.onChange(value);
+                  props.onChange?.(value);
                 }}
                 onOptionSelect={props.onOptionSelect}
                 readOnly={readOnly}
                 error={fieldState.error?.message}
+                textFieldProps={{
+                  label: props.textFieldProps?.label,
+                }}
               />
               {props.showWatch ? watch : <></>}
             </>
           );
-        }
-
-        const selectedOption =
-          props.options?.find((opt) => opt.value === field.value) ?? null;
-        return (
-          <>
-            <Autocomplete
-              options={props.options}
-              value={selectedOption}
-              onChange={(value) => {
-                field.onChange(value);
-                props.onChange?.(value);
-              }}
-              onOptionSelect={props.onOptionSelect}
-              readOnly={readOnly}
-              error={fieldState.error?.message}
-            />
-            {props.showWatch ? watch : <></>}
-          </>
-        );
-      }}
-    />
-  );
-};
+        }}
+      />
+    );
+  },
+) as <T extends FieldValues, Multiple extends boolean = false>(
+  props: FormAutocompleteBaseProps<T> & { ref?: Ref<HTMLInputElement> },
+) => ReactElement;
 
 export { FormAutocomplete };

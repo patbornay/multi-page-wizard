@@ -6,6 +6,7 @@ import {
 import { forwardRef } from "react";
 
 export type DatePickerProps = MuiDatePickerProps & {
+  // MUI exposes these only via slotProps.textField; lifted here for convenience
   error?: boolean;
   helperText?: string;
 };

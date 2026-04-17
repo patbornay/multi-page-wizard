@@ -14,6 +14,7 @@ import {
 } from "@/features/form/components/controllers/base/Autocomplete";
 import { forwardRef, type ReactElement, type Ref } from "react";
 
+// Base props used for shared characteristics between single and multi select
 type FormAutocompleteBaseProps<T extends FieldValues> = Omit<
   AutocompleteBaseProps,
   "onChange" | "value"
@@ -36,6 +37,8 @@ type MultipleSelectFormAutocompleteProps<T extends FieldValues> =
     onOptionSelect?: (options: AutocompleteOption[]) => void;
   };
 
+// Type which represents either single or multi select and is the type used to represent
+// FormAutocomplete
 type FormAutocompleteProps<T extends FieldValues> =
   | SingleSelectFormAutocompleteProps<T>
   | MultipleSelectFormAutocompleteProps<T>;
@@ -72,6 +75,7 @@ const FormAutocomplete = forwardRef(
                   readOnly={readOnly}
                   error={fieldState.error?.message}
                   textFieldProps={{
+                    inputRef: ref,
                     label: props.textFieldProps?.label,
                   }}
                 />
@@ -106,8 +110,8 @@ const FormAutocomplete = forwardRef(
       />
     );
   },
-) as <T extends FieldValues, Multiple extends boolean = false>(
-  props: FormAutocompleteBaseProps<T> & { ref?: Ref<HTMLInputElement> },
+) as <T extends FieldValues>(
+  props: FormAutocompleteProps<T> & { ref?: Ref<HTMLInputElement> },
 ) => ReactElement;
 
-export { FormAutocomplete };
+export { FormAutocomplete, type FormAutocompleteProps };

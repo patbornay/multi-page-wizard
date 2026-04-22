@@ -13,6 +13,7 @@ import {
   type AutocompleteOption,
 } from "@/features/form/components/controllers/base/Autocomplete";
 import { forwardRef, type ReactElement, type Ref } from "react";
+import { d } from "@/utils/dictionary";
 
 // Base props used for shared characteristics between single and multi select
 type FormAutocompleteBaseProps<T extends FieldValues> = Omit<
@@ -99,7 +100,9 @@ const FormAutocomplete = forwardRef(
                 onOptionSelect={props.onOptionSelect}
                 readOnly={readOnly}
                 error={fieldState.error?.message}
+                errorMessage={fieldState.error?.message}
                 textFieldProps={{
+                  inputRef: ref,
                   label: props.textFieldProps?.label,
                 }}
               />

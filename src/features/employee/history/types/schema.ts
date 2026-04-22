@@ -54,7 +54,7 @@ const defaultValues: Schema = {
 
 export {
   defaultValues as employeeHistorySchemaDefaults,
-  ApiReasonForLeavingEnum,
+  ReasonForLeavingEnum,
   schema as employeeHistorySchema,
   type Schema as EmployeeHistorySchema,
 };

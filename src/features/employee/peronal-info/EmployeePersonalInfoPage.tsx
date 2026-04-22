@@ -98,16 +98,16 @@ const EPIProvider = ({ readOnly }: EPIProviderProps) => {
 
   return (
     <Form
+      title={d.personalInfo}
+      schema={employeePersonalInfoSchema}
+      defaultValues={employeePersonalInfoDefaults}
+      values={formData}
       submitButtonText={d.saveAndContinue}
       slotProps={{
         submitButtonProps: { startIcon: <ArrowForwardIosRoundedIcon /> },
       }}
-      schema={employeePersonalInfoSchema}
-      values={formData}
-      defaultValues={employeePersonalInfoDefaults}
       onSubmit={handleSubmit}
       readOnly={readOnly}
-      title={d.personalInfo}
     >
       <EmployeePersonalInfoPage />
     </Form>

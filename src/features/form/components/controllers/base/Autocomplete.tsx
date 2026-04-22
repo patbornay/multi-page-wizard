@@ -1,3 +1,4 @@
+import { d } from "@/utils/dictionary";
 import {
   Autocomplete as MuiAutocomplete,
   type AutocompleteProps as MuiAutocompleteProps,
@@ -38,6 +39,7 @@ type AutocompleteBaseProps = Omit<
   options: AutocompleteOption[] | undefined;
   error?: string;
   multiple?: boolean;
+  errorMessage?: string;
 };
 
 type SingleSelectAutocompleteProps = AutocompleteBaseProps & {
@@ -100,7 +102,17 @@ const Autocomplete = forwardRef(
             label={props.textFieldProps?.label}
             inputRef={ref}
             error={!!props.error}
-            helperText={props.error}
+            helperText={props?.errorMessage}
+            placeholder={!props.options ? d.defaultLoading : ""}
+            slotProps={{
+              input: {
+                ...params.InputProps,
+                readOnly: props.readOnly,
+                endAdornment: props.readOnly
+                  ? null
+                  : params.InputProps.endAdornment,
+              },
+            }}
           />
         )}
         value={getValue()}

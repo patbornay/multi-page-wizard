@@ -1,5 +1,5 @@
 import type { AutocompleteOption } from "@/features/form/components/controllers/base/Autocomplete";
-import { wait } from "../../peronal-info/utils/utils";
+import { wait } from "@/utils/wait";
 
 const getEmploymentStatuses = async (): Promise<AutocompleteOption[]> => {
   await wait();

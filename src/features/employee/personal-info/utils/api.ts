@@ -1,5 +1,5 @@
 import type { AutocompleteOption } from "@/features/form/components/controllers/base/Autocomplete";
-import { wait } from "./utils";
+import { wait } from "@/utils/wait";
 
 const states = [
   {

@@ -6,8 +6,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useLocation } from "react-router";
-import { useEmployeePersonalInfoStore } from "../../peronal-info/hooks/useEmployeePersonInfoStore";
-import { employeePersonalInfoSchema } from "@/features/employee/peronal-info/types/schema";
+import { useEmployeePersonalInfoStore } from "../../personal-info/hooks/useEmployeePersonInfoStore";
+import { employeePersonalInfoSchema } from "@/features/employee/personal-info/types/schema";
 import { useEmployeeHistoryStore } from "../../history/hooks/useEmployeeHistoryStore";
 import { employeeHistorySchema } from "../../history/types/schema";
 import { useEmployeeSkillsStore } from "../../skills/hooks/useEmployeeSkillsStore";

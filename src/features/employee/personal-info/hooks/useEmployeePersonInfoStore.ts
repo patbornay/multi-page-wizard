@@ -1,7 +1,7 @@
 import {
   employeePersonalInfoDefaults,
   type EmployeePersonalInfoSchema as Schema,
-} from "@/features/employee/peronal-info/types/schema";
+} from "@/features/employee/personal-info/types/schema";
 import { createStore } from "@/utils/createStore";
 
 // Type representing the form data in an object for easy updating

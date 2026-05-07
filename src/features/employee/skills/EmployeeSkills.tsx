@@ -15,6 +15,8 @@ import { Grid } from "@mui/material";
 import { FormAutocomplete } from "@/features/form/components/controllers/rhf/FormAutocomplete";
 import { ApiCoreCompetencyEnum } from "./types/apiTypes";
 import { FormTextField } from "@/features/form/components/controllers/rhf/FormTextField";
+import { ProficiencyLevels } from "./components/ProficiencyLevels";
+import { SkillSets } from "./components/SkillSets";
 
 const EmployeeSkillsPage = () => {
   const coreCompetenciesQuery = useCoreCompetencies();
@@ -54,6 +56,9 @@ const EmployeeSkillsPage = () => {
           multiple
         />
       </Grid>
+
+      <ProficiencyLevels />
+      <SkillSets />
     </>
   );
 };
@@ -80,7 +85,7 @@ const EmployeeSkillsProvider = ({ readOnly }: EmployeeSkillsProviderProps) => {
         submitButtonProps: { startIcon: <ArrowForwardIosRoundedIcon /> },
       }}
       onSubmit={handleSubmit}
-      readOnly
+      readOnly={readOnly}
     >
       <EmployeeSkillsPage />
     </Form>

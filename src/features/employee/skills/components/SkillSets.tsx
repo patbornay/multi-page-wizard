@@ -40,7 +40,7 @@ const SkillSets = () => {
       {fields.map((field, index) => (
         <SkillSet fieldIndex={index} fieldRemove={remove} key={field.id} />
       ))}
-      <Grid>
+      <Grid sx={{ display: "flex" }} size={{ sm: 12, md: 12, lg: 12 }}>
         <ErrorMessage<EmployeeSkillsSchema> name="skillSets" />
       </Grid>
     </>

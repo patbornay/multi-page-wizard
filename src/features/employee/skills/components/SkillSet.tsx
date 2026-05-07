@@ -61,34 +61,41 @@ const SkillSet = ({ fieldIndex, fieldRemove }: SkillSetProps) => {
           </IconButton>
         )}
       </Grid>
-      <Grid size={{ xs: 4 }}>
-        <FormAutocomplete<EmployeeSkillsSchema>
-          name={`skillSets.${fieldIndex}.category`}
-          options={skillCategoriesQuery.data}
-          textFieldProps={{ label: d.category }}
-          onOptionSelect={handleCategoryChange}
-        />
+      <Grid
+        sx={{ display: "flex", alignItems: "center" }}
+        size={{ xs: 12 }}
+        spacing={2}
+        container
+      >
+        <Grid size={{ xs: 4 }}>
+          <FormAutocomplete<EmployeeSkillsSchema>
+            name={`skillSets.${fieldIndex}.category`}
+            options={skillCategoriesQuery.data}
+            textFieldProps={{ label: d.category }}
+            onOptionSelect={handleCategoryChange}
+          />
+        </Grid>
+        {!!category && (
+          <Grid size={{ xs: 4 }}>
+            <FormAutocomplete<EmployeeSkillsSchema>
+              name={`skillSets.${fieldIndex}.subcategory`}
+              options={skillSubcategoriesQuery.data}
+              textFieldProps={{ label: d.subCategory }}
+              onOptionSelect={handleSubcategoryChange}
+            />
+          </Grid>
+        )}
+        {!!subCategory && (
+          <Grid size={{ xs: 4 }}>
+            <FormAutocomplete<EmployeeSkillsSchema>
+              name={`skillSets.${fieldIndex}.skills`}
+              options={skillsQuery.data}
+              textFieldProps={{ label: d.skills }}
+              multiple
+            />
+          </Grid>
+        )}
       </Grid>
-      {!!category && (
-        <Grid size={{ xs: 4 }}>
-          <FormAutocomplete<EmployeeSkillsSchema>
-            name={`skillSets.${fieldIndex}.subcategory`}
-            options={skillSubcategoriesQuery.data}
-            textFieldProps={{ label: d.subCategory }}
-            onOptionSelect={handleSubcategoryChange}
-          />
-        </Grid>
-      )}
-      {!!subCategory && (
-        <Grid size={{ xs: 4 }}>
-          <FormAutocomplete<EmployeeSkillsSchema>
-            name={`skillSets.${fieldIndex}.skills`}
-            options={skillsQuery.data}
-            textFieldProps={{ label: d.skills }}
-            multiple
-          />
-        </Grid>
-      )}
       <Grid size={{ xs: 4 }}>
         <FormTextField<EmployeeSkillsSchema>
           name={`skillSets.${fieldIndex}.yearsOfExperience`}

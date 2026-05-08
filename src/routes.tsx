@@ -4,6 +4,7 @@ import { DashboardLayout } from "./features/layout/components/DashboardLayout";
 import { EmployeePersonalInfo } from "./features/employee/personal-info/EmployeePersonalInfoPage";
 import { EmployeeHistory } from "./features/employee/history/EmployeeHistory";
 import { EmployeeSkills } from "./features/employee/skills/EmployeeSkills";
+import { EmployeeAdditionalInfo } from "./features/employee/additional-info/EmployeeAdditionalInfo";
 
 const RoutesWrapper = () => {
   return (
@@ -18,8 +19,8 @@ const RoutesWrapper = () => {
             <Route path="history" element={<EmployeeHistory />}></Route>
             <Route path="skills" element={<EmployeeSkills />}></Route>
             <Route
-              path="additional-details"
-              element={<div>additional details</div>}
+              path="additional-info"
+              element={<EmployeeAdditionalInfo />}
             ></Route>
             <Route path="review" element={<div>review</div>}></Route>
           </Route>

@@ -23,6 +23,7 @@ import type { ReactNode } from "react";
 import type { ZodType } from "zod";
 import { d } from "@/utils/dictionary";
 import { FormErrorSummary } from "./FormErrorSummary";
+import { FormReadOnlyContext } from "../../FormReadOnlyContext";
 
 type FormProps<T extends FieldValues> = {
   children: ReactNode;
@@ -43,7 +44,10 @@ type FormProps<T extends FieldValues> = {
   readOnly?: boolean;
 };
 
-const Form = <T extends FieldValues>(props: FormProps<T>) => {
+const Form = <T extends FieldValues>({
+  readOnly = false,
+  ...props
+}: FormProps<T>) => {
   const confirmContext = useConfirmContext();
 
   const form = useForm<T>({
@@ -66,60 +70,62 @@ const Form = <T extends FieldValues>(props: FormProps<T>) => {
   // This adds a readOnly mode to the form values
   const extendedForm: FormContext<T> = {
     ...form,
-    readOnly: props.readOnly ?? false,
+    readOnly,
   };
 
   return (
     <FormProvider {...extendedForm}>
-      <Grid
-        container
-        spacing={2}
-        component="form"
-        onSubmit={form.handleSubmit(props.onSubmit, props.onError)}
-        {...props.slotProps?.formContainerProps}
-      >
-        {props.title && (
-          <Grid
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-            }}
-            size={{ xs: 12 }}
-          >
-            <Typography variant="h6">{props.title}</Typography>
-            {props.showResetButton && !props.readOnly && (
-              <IconButton
-                onClick={handleResetFormClick}
-                color="inherit"
-                {...props.slotProps?.resetButtonProps}
-              >
-                <RestartAltOutlinedIcon />
-              </IconButton>
-            )}
-          </Grid>
-        )}
-
-        <Grid size={{ xs: 12 }}>
-          <FormErrorSummary />
-        </Grid>
-
-        {props.children}
-
-        {!props.readOnly && (
-          <Grid>
-            <Button
-              type="submit"
-              variant="contained"
-              {...props.slotProps?.submitButtonProps}
+      <FormReadOnlyContext.Provider value={readOnly}>
+        <Grid
+          container
+          spacing={2}
+          component="form"
+          onSubmit={form.handleSubmit(props.onSubmit, props.onError)}
+          {...props.slotProps?.formContainerProps}
+        >
+          {props.title && (
+            <Grid
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+              }}
+              size={{ xs: 12 }}
             >
-              {props.submitButtonText ??
-                props?.slotProps?.submitButtonProps?.children ??
-                d.submit}
-            </Button>
+              <Typography variant="h6">{props.title}</Typography>
+              {props.showResetButton && !readOnly && (
+                <IconButton
+                  onClick={handleResetFormClick}
+                  color="inherit"
+                  {...props.slotProps?.resetButtonProps}
+                >
+                  <RestartAltOutlinedIcon />
+                </IconButton>
+              )}
+            </Grid>
+          )}
+
+          <Grid size={{ xs: 12 }}>
+            <FormErrorSummary />
           </Grid>
-        )}
-      </Grid>
+
+          {props.children}
+
+          {!readOnly && (
+            <Grid>
+              <Button
+                type="submit"
+                variant="contained"
+                {...props.slotProps?.submitButtonProps}
+              >
+                {props.submitButtonText ??
+                  props?.slotProps?.submitButtonProps?.children ??
+                  d.submit}
+              </Button>
+            </Grid>
+          )}
+        </Grid>
+      </FormReadOnlyContext.Provider>
     </FormProvider>
   );
 };

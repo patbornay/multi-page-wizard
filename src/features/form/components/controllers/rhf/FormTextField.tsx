@@ -27,7 +27,7 @@ const FormTextField = forwardRef(
     ref: Ref<HTMLInputElement>,
   ) => {
     const { control, readOnly } = useFormContext<T>();
-
+    console.log("textfield readOnly state: ", readOnly);
     return (
       <Controller
         name={name}

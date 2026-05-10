@@ -1,5 +1,6 @@
-import { type FormContext } from "../types/formContext";
 import { useFormContext as useRHFFormContext } from "react-hook-form";
+import type { FormContext } from "../types/formContext";
+import { useFormReadOnly } from "../components/FormReadOnlyContext";
 
 /**
  * Custome wrapper around react-hook-form's useFormContext hook.
@@ -14,14 +15,17 @@ import { useFormContext as useRHFFormContext } from "react-hook-form";
  * @example
  * const { register, readOnly } - useFormContext<EmployeeForm>();
  */
-const useFormContext = <T extends Record<string, unknown>>() => {
-  const context = useRHFFormContext<T>() as FormContext<T>;
+const useFormContext = <
+  T extends Record<string, unknown>,
+>(): FormContext<T> => {
+  const context = useRHFFormContext<T>();
+  const readOnly = useFormReadOnly();
 
-  if (context === undefined) {
+  if (!context) {
     throw new Error("useFormContext must be used within a FormProvider");
   }
 
-  return context;
+  return { ...context, readOnly };
 };
 
 export { useFormContext };

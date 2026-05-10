@@ -5,6 +5,7 @@ import { EmployeePersonalInfo } from "./features/employee/personal-info/Employee
 import { EmployeeHistory } from "./features/employee/history/EmployeeHistory";
 import { EmployeeSkills } from "./features/employee/skills/EmployeeSkills";
 import { EmployeeAdditionalInfo } from "./features/employee/additional-info/EmployeeAdditionalInfo";
+import { EmployeeReview } from "./features/employee/review/EmployeeReview";
 
 const RoutesWrapper = () => {
   return (
@@ -22,7 +23,7 @@ const RoutesWrapper = () => {
               path="additional-info"
               element={<EmployeeAdditionalInfo />}
             ></Route>
-            <Route path="review" element={<div>review</div>}></Route>
+            <Route path="review" element={<EmployeeReview />}></Route>
           </Route>
         </Route>
       </Routes>

@@ -6,12 +6,12 @@ import {
   type EmployeeReviewSchema,
 } from "./types/schema";
 import { d } from "@/utils/dictionary";
-import { useNavigate } from "react-router";
 import { useEmployeeReviewStore } from "./hooks/useReviewStore";
 import type { SubmitHandler } from "react-hook-form";
 import { useEmployeeWrapperStore } from "../wrapper/hooks/useStore";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import { useTermsAndConditions } from "./hooks/useQueries";
+import { FormCheckbox } from "@/features/form/components/controllers/rhf/FormCheckbox";
 
 const EmployeeReviewPage = () => {
   const termsAndConditionsQuery = useTermsAndConditions();
@@ -34,7 +34,12 @@ const EmployeeReviewPage = () => {
           ))}
         </Stack>
       </Grid>
-      <Grid></Grid>
+      <Grid size={{ xs: 12 }}>
+        <FormCheckbox<EmployeeReviewSchema>
+          name="termsAndConditionsAccepted"
+          label={`${d.iAcceptTermsAndConditions}`}
+        />
+      </Grid>
     </>
   );
 };
@@ -44,7 +49,6 @@ type EmployeeReviewProviderProps = {
 };
 
 const EmployeeReviewProvider = ({ readOnly }: EmployeeReviewProviderProps) => {
-  const navigate = useNavigate();
   const { formData, updateFormData, updateIsSubmitted } =
     useEmployeeReviewStore();
   const { updateSummaryDialogOpen } = useEmployeeWrapperStore();

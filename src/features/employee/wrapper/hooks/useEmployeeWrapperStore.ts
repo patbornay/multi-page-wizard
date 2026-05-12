@@ -37,7 +37,7 @@ type Store = State & Actions;
  * // Open the summary dialog
  * updateSummaryDialogOpen(true);
  */
-const useStore = createStore<Store>(
+const useEmployeeWrapperStore = createStore<Store>(
   (set) => ({
     summaryDialogOpen: false,
     updateSummaryDialogOpen: (is) =>
@@ -52,4 +52,4 @@ const useStore = createStore<Store>(
 
 // useEmployeeWrapperStore is provided as a named alias for clarity when
 // importing alongside stores from other domains
-export { useStore, useStore as useEmployeeWrapperStore };
+export { useEmployeeWrapperStore };

@@ -8,7 +8,7 @@ import {
 import { d } from "@/utils/dictionary";
 import { useEmployeeReviewStore } from "./hooks/useReviewStore";
 import type { SubmitHandler } from "react-hook-form";
-import { useEmployeeWrapperStore } from "../wrapper/hooks/useStore";
+import { useEmployeeWrapperStore } from "../wrapper/hooks/useEmployeeWrapperStore";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import { useTermsAndConditions } from "./hooks/useQueries";
 import { FormCheckbox } from "@/features/form/components/controllers/rhf/FormCheckbox";

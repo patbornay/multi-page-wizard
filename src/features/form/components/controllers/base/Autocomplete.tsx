@@ -62,12 +62,25 @@ type AutocompleteProps =
   | MultipleSelectAutocompleteProps;
 
 const Autocomplete = forwardRef(
-  (props: AutocompleteProps, ref: Ref<HTMLInputElement>) => {
+  (
+    // onOptionSelect gets pulled out bc ...props spread in MuiAutocomplete doesn't want it
+    // we don't actually use this onOptionSelect as you can see further into the code.
+    {
+      onOptionSelect,
+      errorMessage,
+      textFieldProps,
+      ...props
+    }: AutocompleteProps,
+    ref: Ref<HTMLInputElement>,
+  ) => {
     const getValue = () => {
       if (props.multiple) {
-        const selected = props.value ?? [];
-        return (props.options ?? []).filter((option) =>
-          selected.some((v) => v.value === option.value),
+        // Here we destructure the props once we know which select type we are working with
+        // instead of destructuring at the components arg level
+        const { value = [], options = [] } =
+          props as MultipleSelectAutocompleteProps;
+        return (options ?? []).filter((option) =>
+          value.some((v) => v.value === option.value),
         );
       }
       return (
@@ -82,30 +95,38 @@ const Autocomplete = forwardRef(
       newValue: AutocompleteOption | AutocompleteOption[] | null,
     ) => {
       if (props.multiple) {
-        const selected = (newValue as AutocompleteOption[]) ?? [];
-        props.onChange?.(selected.map((o) => o.value));
-        props.onOptionSelect?.(selected);
+        // Here we destructure the props once we know which select type we are working with
+        // instead of destructuring at the components arg level
+        const { onChange, onOptionSelect } =
+          props as MultipleSelectAutocompleteProps;
+        const selected: AutocompleteOption[] =
+          (newValue as AutocompleteOption[]) ?? [];
+        onChange?.(selected.map((o) => o.value));
+        onOptionSelect?.(selected);
       } else {
+        const { onChange, onOptionSelect } =
+          props as SingleSelectAutocompleteProps;
         const selected = newValue as AutocompleteOption | null;
-        props.onChange?.(selected?.value ?? null);
-        props.onOptionSelect?.(selected);
+        onChange?.(selected?.value ?? null);
+        onOptionSelect?.(selected);
       }
     };
 
     return (
       <MuiAutocomplete<AutocompleteOption, boolean, false, false>
-        {...props} //uses loading, disabled, readOnly, multiple etc
+        {...props} // uses loading, disabled, readOnly, multiple etc
         renderInput={(params) => (
           <MuiTextField
             {...params}
-            {...props.textFieldProps}
-            label={props.textFieldProps?.label}
+            label={textFieldProps?.label}
             inputRef={ref}
             error={!!props.error}
-            helperText={props?.errorMessage}
+            helperText={errorMessage}
             placeholder={!props.options ? d.defaultLoading : ""}
             slotProps={{
+              ...textFieldProps?.slotProps,
               input: {
+                ...textFieldProps?.slotProps?.input,
                 ...params.InputProps,
                 readOnly: props.readOnly,
                 endAdornment: props.readOnly

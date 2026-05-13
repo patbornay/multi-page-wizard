@@ -16,13 +16,16 @@ type FormCheckboxProps<T extends FieldValues> = Omit<
 };
 
 const FormCheckbox = forwardRef(
-  <T extends FieldValues>({
-    name,
-    label,
-    labelPlacement = "end",
-    helperText,
-    ...checkboxProps
-  }: FormCheckboxProps<T> & { ref?: Ref<HTMLInputElement> }) => {
+  <T extends FieldValues>(
+    {
+      name,
+      label,
+      labelPlacement = "end",
+      helperText,
+      ...checkboxProps
+    }: FormCheckboxProps<T>,
+    ref: Ref<HTMLInputElement>,
+  ) => {
     const { control, readOnly } = useFormContext<T>();
 
     return (
@@ -44,6 +47,7 @@ const FormCheckbox = forwardRef(
               onChange={(event) => onChange(event.target.checked)}
               error={!!error}
               disabled={readOnly}
+              ref={ref}
             />
             {(error || helperText) && <ErrorMessage<T> name={name} />}
           </FormControl>

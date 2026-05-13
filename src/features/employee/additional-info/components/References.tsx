@@ -73,7 +73,7 @@ const References = () => {
           <Grid size={{ xs: 4 }}>
             <FormAutocomplete<EmployeeAdditionalInfoSchema>
               name={`references.${index}.relationship`}
-              textFieldProps={{ label: d.name }}
+              textFieldProps={{ label: d.relationship }}
               options={relationshipQuery.data}
             />
           </Grid>

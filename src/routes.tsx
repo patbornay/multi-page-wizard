@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Outlet } from "react-router";
-import { EmployeeWrapper } from "@/features/employee/wrapper/Page";
+import { EmployeeWrapper } from "@/features/employee/wrapper/EmployeeWrapper";
 import { DashboardLayout } from "./features/layout/components/DashboardLayout";
 import { EmployeePersonalInfo } from "./features/employee/personal-info/EmployeePersonalInfoPage";
 import { EmployeeHistory } from "./features/employee/history/EmployeeHistory";

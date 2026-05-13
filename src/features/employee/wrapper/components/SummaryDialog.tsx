@@ -6,7 +6,7 @@ import {
   DialogTitle,
   Divider,
 } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
+import LoadingButton from "@mui/material/Button";
 import { d } from "@/utils/dictionary";
 import { useEmployeeWrapperStore } from "@/features/employee/wrapper/hooks/useEmployeeWrapperStore";
 import { EmployeePersonalInfo } from "../../personal-info/EmployeePersonalInfoPage";
@@ -24,7 +24,6 @@ import { employeeSchema } from "../types/employeeSchema";
 import { showSnack } from "@/utils/showSnack";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
-import type React from "react";
 
 const SummaryDialog = () => {
   // its open behaviour is else where which is why it is using a contextual form state as opposed to useState
@@ -56,8 +55,7 @@ const SummaryDialog = () => {
     }
   };
 
-  const onSubmit = (e: React.SubmitEvent<HTMLDivElement>) => {
-    e.preventDefault();
+  const onSubmit = () => {
     try {
       employeeSchema.parse(allFormData);
       submitEmployeeMutation.mutate(undefined, { onSuccess: handleClose });
@@ -69,8 +67,6 @@ const SummaryDialog = () => {
   return (
     <Dialog
       open={summaryDialogOpen}
-      component="form"
-      onSubmit={(event) => onSubmit(event)}
       fullWidth
       maxWidth="md"
       onClose={handleClose}
@@ -93,7 +89,7 @@ const SummaryDialog = () => {
           {d.close}
         </Button>
         <LoadingButton
-          type="submit"
+          onClick={onSubmit}
           loading={submitEmployeeMutation.isPending}
           variant="contained"
           startIcon={<SendOutlinedIcon />}

@@ -4,9 +4,8 @@ import WbSunnyOutlinedIcon from "@mui/icons-material/WbSunnyOutlined";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import React, { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { Typography } from "@mui/material";
+import { Typography, useColorScheme } from "@mui/material";
 import { FormMenu } from "@/features/form/components/controllers/rhf/FormMenu";
-import { useTheme, type Theme } from "./ThemeSelectProvider";
 
 /**
  * The shape of how an menu option in the theme toggle is represented
@@ -44,35 +43,22 @@ const menuOptions: Option[] = [
   },
 ];
 
-/**
- * A self-contained theme toggle that lets the user switch between system,
- * light, and dark mode.
- *
- * It uses FormMenu (and therefore react-hook-form) to manage the selected
- * value. Note that the form value is currently local to this component — if
- * you need the selected theme to affect the rest of the app, you should either
- * watch the field and call a theme setter (e.g. via useEffect + methods.watch),
- * or lift the form state up and pass the value down.
- *
- * TODO: Its overkill to use RHF when right now a context to pass the selected theme
- * to gobal reach is enough. It may help later on when a settings page including
- * theme is implemented
- */
 const ThemeToggle = () => {
-  const { setTheme } = useTheme();
+  const { mode, setMode } = useColorScheme();
+
   const methods = useForm<FormValues>({
     defaultValues: {
-      selectedOption: "system",
+      selectedOption: mode ?? "system",
     },
   });
+  const selected = methods.watch("selectedOption") as
+    | "system"
+    | "light"
+    | "dark";
 
   useEffect(() => {
-    const subscription = methods.watch((values) => {
-      setTheme(values.selectedOption as Theme);
-    });
-    return () => subscription.unsubscribe();
-  }, [methods, setTheme]);
-
+    setMode(selected);
+  }, [selected, setMode]);
   return (
     <FormProvider {...methods}>
       <form>

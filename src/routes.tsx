@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Outlet } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 import { EmployeeWrapper } from "@/features/employee/wrapper/EmployeeWrapper";
 import { DashboardLayout } from "./features/layout/components/DashboardLayout";
 import { EmployeePersonalInfo } from "./features/employee/personal-info/EmployeePersonalInfoPage";

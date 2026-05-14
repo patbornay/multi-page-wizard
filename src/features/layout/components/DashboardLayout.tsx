@@ -1,4 +1,4 @@
-import { useTheme as muiUseTheme } from "@mui/material/styles";
+import { useTheme as muiUseTheme, useTheme } from "@mui/material/styles";
 import { useStore } from "../hooks/useStore";
 import {
   Box,
@@ -19,7 +19,6 @@ import { DRAWER_WIDTH } from "@/utils/constants";
 import MenuIcon from "@mui/icons-material/Menu";
 import { d } from "@/utils/dictionary";
 import { ThemeToggle } from "./ThemeToggle";
-import { useTheme } from "./ThemeSelectProvider";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
@@ -33,8 +32,7 @@ import { Outlet } from "react-router";
  * @returns
  */
 const DashboardLayout = () => {
-  const muiTheme = muiUseTheme();
-  const { theme: themeSelection } = useTheme();
+  const muiTheme = useTheme();
 
   const { drawerOpen, updateDrawerOpen } = useStore();
 

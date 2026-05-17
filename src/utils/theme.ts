@@ -3,7 +3,15 @@ import { createTheme } from "@mui/material";
 
 const theme = createTheme({
   colorSchemes: {
-    dark: true,
+    light: true,
+    dark: {
+      palette: {
+        background: {
+          default: "#1a1a1a",
+          paper: "#242424",
+        },
+      },
+    },
   },
   components: {
     MuiLink: {

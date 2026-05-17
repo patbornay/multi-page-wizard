@@ -24,21 +24,38 @@ import { employeeSchema } from "../types/employeeSchema";
 import { showSnack } from "@/utils/showSnack";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
+import { useNavigate } from "react-router";
+import { wait } from "@/utils/wait";
+import { employeePersonalInfoDefaults } from "../../personal-info/types/schema";
+import { employeeHistorySchemaDefaults } from "../../history/types/schema";
+import { employeeSkillsDefaults } from "../../skills/types/schema";
+import { employeeAdditionalInfoDefaults } from "../../additional-info/types/schema";
+import { employeeReviewDefaults } from "../../review/types/schema";
 
 const SummaryDialog = () => {
+  const navigate = useNavigate();
   // its open behaviour is else where which is why it is using a contextual form state as opposed to useState
   const { summaryDialogOpen, updateSummaryDialogOpen } =
     useEmployeeWrapperStore();
 
   const submitEmployeeMutation = useSubmitEmployee();
-
-  const { formData: employeePersonalInfoFormData } =
-    useEmployeePersonalInfoStore();
-  const { formData: employeeHistoryFormData } = useEmployeeHistoryStore();
-  const { formData: employeeSkillsFormData } = useEmployeeSkillsStore();
-  const { formData: employeeAdditionalInfoFormData } =
-    useEmployeeAdditionalInforStore();
-  const { formData: employeeReviewFormData } = useEmployeeReviewStore();
+  const {
+    formData: employeePersonalInfoFormData,
+    updateFormData: updatePersonalInfo,
+  } = useEmployeePersonalInfoStore();
+  const { formData: employeeHistoryFormData, updateFormData: updateHistory } =
+    useEmployeeHistoryStore();
+  const { formData: employeeSkillsFormData, updateFormData: updateSkills } =
+    useEmployeeSkillsStore();
+  const {
+    formData: employeeAdditionalInfoFormData,
+    updateFormData: updateAdditionalInfo,
+  } = useEmployeeAdditionalInforStore();
+  const {
+    formData: employeeReviewFormData,
+    updateFormData: updateReview,
+    updateIsSubmitted,
+  } = useEmployeeReviewStore();
 
   const allFormData = {
     ...employeePersonalInfoFormData,
@@ -48,17 +65,29 @@ const SummaryDialog = () => {
     ...employeeReviewFormData,
   };
 
-  const handleClose = () => {
-    console.log("handle close");
+  const handleClose = async () => {
     if (!submitEmployeeMutation.isPending) {
+      (document.activeElement as HTMLElement)?.blur(); // React warning to release focus before hiding elements
       updateSummaryDialogOpen(false);
+      await wait();
+      navigate("/success");
     }
   };
 
   const onSubmit = () => {
     try {
       employeeSchema.parse(allFormData);
-      submitEmployeeMutation.mutate(undefined, { onSuccess: handleClose });
+      submitEmployeeMutation.mutate(undefined, {
+        onSuccess: () => {
+          handleClose();
+          updateIsSubmitted(false);
+          updatePersonalInfo(employeePersonalInfoDefaults);
+          updateHistory(employeeHistorySchemaDefaults);
+          updateSkills(employeeSkillsDefaults);
+          updateAdditionalInfo(employeeAdditionalInfoDefaults);
+          updateReview(employeeReviewDefaults);
+        },
+      });
     } catch (error) {
       showSnack(getErrorMessage(error), { variant: "error" });
     }
@@ -89,7 +118,9 @@ const SummaryDialog = () => {
           {d.close}
         </Button>
         <LoadingButton
-          onClick={onSubmit}
+          onClick={() => {
+            onSubmit();
+          }}
           loading={submitEmployeeMutation.isPending}
           variant="contained"
           startIcon={<SendOutlinedIcon />}

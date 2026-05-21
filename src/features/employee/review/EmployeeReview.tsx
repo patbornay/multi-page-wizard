@@ -8,7 +8,7 @@ import {
 import { d } from "@/utils/dictionary";
 import { useEmployeeReviewStore } from "./hooks/useReviewStore";
 import type { SubmitHandler } from "react-hook-form";
-import { useEmployeeWrapperStore } from "../wrapper/hooks/useEmployeeWrapperStore";
+import { useApplicantWrapperStore } from "../wrapper/hooks/useApplicantWrapperStore";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import { useTermsAndConditions } from "./hooks/useQueries";
 import { FormCheckbox } from "@/features/form/components/controllers/rhf/FormCheckbox";
@@ -51,7 +51,7 @@ type EmployeeReviewProviderProps = {
 const EmployeeReviewProvider = ({ readOnly }: EmployeeReviewProviderProps) => {
   const { formData, updateFormData, updateIsSubmitted } =
     useEmployeeReviewStore();
-  const { updateSummaryDialogOpen } = useEmployeeWrapperStore();
+  const { updateSummaryDialogOpen } = useApplicantWrapperStore();
 
   const handleSubmit: SubmitHandler<EmployeeReviewSchema> = (data) => {
     updateFormData(data);

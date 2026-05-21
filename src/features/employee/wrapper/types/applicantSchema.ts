@@ -5,12 +5,12 @@ import { employeePersonalInfoSchema } from "../../personal-info/types/schema";
 import { employeeReviewSchema } from "../../review/types/schema";
 import { employeeSkillsSchema } from "../../skills/types/schema";
 
-const employeeSchema = employeePersonalInfoSchema
+const applicantSchema = employeePersonalInfoSchema
   .and(employeeSkillsSchema)
   .and(employeeHistorySchema)
   .and(employeeReviewSchema)
   .and(employeeAdditionalInfoSchema);
 
-type EmployeeSchema = z.infer<typeof employeeSchema>;
+type EmployeeSchema = z.infer<typeof applicantSchema>;
 
-export { employeeSchema, type EmployeeSchema };
+export { applicantSchema, type EmployeeSchema };

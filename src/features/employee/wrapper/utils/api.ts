@@ -1,9 +1,9 @@
 import { wait } from "@/utils/wait";
-import type { EmployeeSchema } from "../types/employeeSchema";
+import type { EmployeeSchema } from "../types/applicantSchema";
 
-const createEmployee = async (data: EmployeeSchema) => {
+const createApplicant = async (data: EmployeeSchema) => {
   await wait();
   console.log("creating...", data);
 };
 
-export { createEmployee };
+export { createApplicant };

@@ -1,7 +1,7 @@
 import { createStore } from "@/utils/createStore";
 
 /**
- * Represents the state shape of the Employee Wrapper store.
+ * Represents the state shape of the Applicant Wrapper store.
  */
 type State = {
   /** Controls the visibility of the summary dialog. */
@@ -9,7 +9,7 @@ type State = {
 };
 
 /**
- * Represents the actions available to mutate the Employee Wrapper store state.
+ * Represents the actions available to mutate the Applicant Wrapper store state.
  */
 type Actions = {
   /**
@@ -21,23 +21,23 @@ type Actions = {
 };
 
 /**
- * The combined state and actions for the Employee Wrapper store for simplicity.
+ * The combined state and actions for the Applicant Wrapper store for simplicity.
  */
 type Store = State & Actions;
 
 /**
- * A persisted Zustand store for managing Employee Wrapper UI state.
+ * A persisted Zustand store for managing Applicant Wrapper UI state.
  *
- * Tracks dialog visibility for the employee wrapper component. State is
- * persisted to localStorage under the key "employee-wrapper-store".
+ * Tracks dialog visibility for the applicant wrapper component. State is
+ * persisted to localStorage under the key "applicant-wrapper-store".
  *
  * @example
- * const { summaryDialogOpen, updateSummaryDialogOpen } = useEmployeeWrapperStore();
+ * const { summaryDialogOpen, updateSummaryDialogOpen } = useApplicantWrapperStore();
  *
  * // Open the summary dialog
  * updateSummaryDialogOpen(true);
  */
-const useEmployeeWrapperStore = createStore<Store>(
+const useApplicantWrapperStore = createStore<Store>(
   (set) => ({
     summaryDialogOpen: false,
     updateSummaryDialogOpen: (is) =>
@@ -46,10 +46,10 @@ const useEmployeeWrapperStore = createStore<Store>(
       }),
   }),
   {
-    name: "employee-wrapper-store",
+    name: "applicant-wrapper-store",
   },
 );
 
 // useEmployeeWrapperStore is provided as a named alias for clarity when
 // importing alongside stores from other domains
-export { useEmployeeWrapperStore };
+export { useApplicantWrapperStore };

@@ -3,7 +3,7 @@ import { useEmployeeAdditionalInforStore } from "../../additional-info/hooks.ts/
 import { useEmployeeHistoryStore } from "../../history/hooks/useEmployeeHistoryStore";
 import { useEmployeeSkillsStore } from "../../skills/hooks/useEmployeeSkillsStore";
 import { useEmployeeReviewStore } from "../../review/hooks/useReviewStore";
-import { createEmployee } from "../utils/api";
+import { createApplicant } from "../utils/api";
 import { useEmployeePersonalInfoStore } from "../../personal-info/hooks/useEmployeePersonInfoStore";
 import { showSnack } from "@/utils/showSnack";
 import { getErrorMessage } from "@/utils/getErrorMessage";
@@ -19,7 +19,7 @@ const useSubmitEmployee = () => {
 
   return useMutation({
     mutationFn: () =>
-      createEmployee({
+      createApplicant({
         ...employeePersonalInfoFormData,
         ...employeeHistoryFormData,
         ...employeeSkillsFormData,

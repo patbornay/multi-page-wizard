@@ -4,10 +4,10 @@ import { Divider } from "@mui/material";
 import { Stepper } from "@/features/employee/wrapper/components/Stepper";
 
 /**
- * Wrapper for employee components provides summary dialog and stepper
+ * Wrapper for applicant components provides summary dialog and stepper
  * @returns
  */
-const EmployeeWrapper = () => {
+const ApplicantWrapper = () => {
   return (
     <>
       <SummaryDialog />
@@ -18,4 +18,4 @@ const EmployeeWrapper = () => {
   );
 };
 
-export { EmployeeWrapper };
+export { ApplicantWrapper };

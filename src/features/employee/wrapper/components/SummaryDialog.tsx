@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import LoadingButton from "@mui/material/Button";
 import { d } from "@/utils/dictionary";
-import { useEmployeeWrapperStore } from "@/features/employee/wrapper/hooks/useEmployeeWrapperStore";
+import { useApplicantWrapperStore } from "@/features/employee/wrapper/hooks/useApplicantWrapperStore";
 import { EmployeePersonalInfo } from "../../personal-info/EmployeePersonalInfoPage";
 import { EmployeeHistory } from "../../history/EmployeeHistory";
 import { EmployeeSkills } from "../../skills/EmployeeSkills";
@@ -20,7 +20,7 @@ import { useEmployeeSkillsStore } from "../../skills/hooks/useEmployeeSkillsStor
 import { useEmployeeAdditionalInforStore } from "../../additional-info/hooks.ts/useAdditionalInfoStore";
 import { useEmployeeReviewStore } from "../../review/hooks/useReviewStore";
 import { useSubmitEmployee } from "../hooks/useMutations";
-import { employeeSchema } from "../types/employeeSchema";
+import { applicantSchema } from "../types/applicantSchema";
 import { showSnack } from "@/utils/showSnack";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
@@ -36,7 +36,7 @@ const SummaryDialog = () => {
   const navigate = useNavigate();
   // its open behaviour is else where which is why it is using a contextual form state as opposed to useState
   const { summaryDialogOpen, updateSummaryDialogOpen } =
-    useEmployeeWrapperStore();
+    useApplicantWrapperStore();
 
   const submitEmployeeMutation = useSubmitEmployee();
   const {
@@ -74,7 +74,7 @@ const SummaryDialog = () => {
 
   const onSubmit = () => {
     try {
-      employeeSchema.parse(allFormData);
+      applicantSchema.parse(allFormData);
       submitEmployeeMutation.mutate(undefined, {
         onSuccess: async () => {
           handleClose();

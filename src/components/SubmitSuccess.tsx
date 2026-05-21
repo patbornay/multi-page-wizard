@@ -1,7 +1,7 @@
 import { Button, Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router";
 
-const EmployeeSuccess = () => {
+const SubmitSuccess = () => {
   const navigate = useNavigate();
 
   return (
@@ -81,4 +81,4 @@ const EmployeeSuccess = () => {
   );
 };
 
-export { EmployeeSuccess };
+export { SubmitSuccess };

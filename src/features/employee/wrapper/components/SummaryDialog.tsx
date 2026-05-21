@@ -69,8 +69,6 @@ const SummaryDialog = () => {
     if (!submitEmployeeMutation.isPending) {
       (document.activeElement as HTMLElement)?.blur(); // React warning to release focus before hiding elements
       updateSummaryDialogOpen(false);
-      await wait();
-      navigate("/success");
     }
   };
 
@@ -78,7 +76,7 @@ const SummaryDialog = () => {
     try {
       employeeSchema.parse(allFormData);
       submitEmployeeMutation.mutate(undefined, {
-        onSuccess: () => {
+        onSuccess: async () => {
           handleClose();
           updateIsSubmitted(false);
           updatePersonalInfo(employeePersonalInfoDefaults);
@@ -86,6 +84,8 @@ const SummaryDialog = () => {
           updateSkills(employeeSkillsDefaults);
           updateAdditionalInfo(employeeAdditionalInfoDefaults);
           updateReview(employeeReviewDefaults);
+          await wait();
+          navigate("/success");
         },
       });
     } catch (error) {

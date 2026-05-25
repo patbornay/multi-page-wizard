@@ -5,10 +5,10 @@ import { type UseFormReturn } from "react-hook-form";
  * This generic will have all the properties from UseFormReturn and a readOnly flag
  *
  * Example
- * type Employee = { name: string; age number; }
- * const myForm: FormContext<Employee> = { readOnly: true, };
+ * type Applicant = { name: string; age number; }
+ * const myForm: FormContext<Applicant> = { readOnly: true, };
  *
- * // myForm will have the UserFormReturn<Employee> methods and readOnly
+ * // myForm will have the UserFormReturn<Applicant> methods and readOnly
  * myForm.readOnly
  * myForm.register("thing");
  */

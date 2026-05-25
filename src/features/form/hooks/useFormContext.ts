@@ -13,7 +13,7 @@ import { useFormReadOnly } from "../components/FormReadOnlyContext";
  * @throws {Error} if used outside of a FormProvider
  *
  * @example
- * const { register, readOnly } - useFormContext<EmployeeForm>();
+ * const { register, readOnly } - useFormContext<ApplicantForm>();
  */
 const useFormContext = <
   T extends Record<string, unknown>,

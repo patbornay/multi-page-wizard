@@ -74,7 +74,7 @@ const d = {
   uploadZIP: "Upload ZIP",
   portfolio: "Portfolio",
   resume: "Resume",
-  newEmployee: "New Employee",
+  newApplicant: "New Applicant",
   dashboard: "Dashboard",
   system: "System",
   dark: "Dark",

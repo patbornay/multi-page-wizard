@@ -119,11 +119,11 @@ const DashboardLayout = () => {
         <Divider />
         <List>
           <ListItem disablePadding>
-            <ListItemButton href="/employee/personal-info">
+            <ListItemButton href="/applicant/personal-info">
               <ListItemIcon>
                 <BadgeOutlinedIcon />
               </ListItemIcon>
-              <ListItemText primary={d.newEmployee} />
+              <ListItemText primary={d.newApplicant} />
             </ListItemButton>
           </ListItem>
         </List>
